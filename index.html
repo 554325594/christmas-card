@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 互动电子贺卡</title>
+<style>
+  :root { --ink:#1b1b1b; --muted:#6b6b6b; --line:#e6e2da; --paper:#fbf9f5; --gold:#b0862f; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:56px 24px 80px; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  }
+  .wrap { max-width:960px; margin:0 auto; }
+  h1 { font-family:Georgia,"Songti SC",serif; font-weight:400; font-size:clamp(26px,4vw,38px);
+       margin:0 0 10px; letter-spacing:.01em; }
+  .lede { color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 44px; max-width:62ch; }
+  h2 { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+       font-weight:600; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px; }
+  a.card {
+    display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line);
+    border-radius:14px; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;
+  }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(40,30,15,.10); }
+  .shot { aspect-ratio:4/3; overflow:hidden; background:#f1ede6; }
+  .shot img { width:100%; height:100%; object-fit:cover; display:block; }
+  .meta { padding:16px 18px 18px; }
+  .meta strong { display:block; font-family:Georgia,"Songti SC",serif; font-weight:400; font-size:19px; }
+  .meta span { display:block; margin-top:5px; color:var(--muted); font-size:13px; line-height:1.55; }
+  .badge { position:absolute; top:12px; left:12px; z-index:1; font-size:11px; letter-spacing:.08em;
+           padding:4px 9px; border-radius:999px; background:var(--gold); color:#fff; }
+  .tips { margin-top:54px; border-top:1px solid var(--line); padding-top:26px; }
+  .tips ul { margin:0; padding-left:18px; color:var(--muted); font-size:14px; line-height:1.95; }
+  .tips b { color:var(--ink); font-weight:600; }
+  kbd { font-family:inherit; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px;
+        padding:1px 6px; font-size:12px; background:#fff; color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>3D 互动电子贺卡</h1>
+  <p class="lede">第一张是给你做的圣诞卡（水彩纸质感 · 金色烫边 · 灯笼发光 · 轻雪）。下面两张是项目自带的示例。点进去以后，封面会跟着鼠标反光，点一下打开看里面的手写字，左右拖动翻到背面；手机上直接用一根手指拖动。</p>
+
+  <h2>卡片</h2>
+  <div class="grid">
+    <a class="card" href="./christmas.html">
+      <span class="badge">NEW</span>
+      <div class="shot"><img src="./christmas.webp" alt="雪夜里的木屋、红灯笼和围红围巾的小鹿"></div>
+      <div class="meta">
+        <strong>圣诞夜的小鹿</strong>
+        <span>水彩纸质感 · 金色烫边 · 灯笼烛光会晃 · 轻雪 · 翻开会眨眼的小鹿</span>
+      </div>
+    </a>
+    <a class="card" href="./lantern-light.html">
+      <div class="shot"><img src="./lantern.webp" alt="雪夜里的白猫与灯笼"></div>
+      <div class="meta">
+        <strong>灯笼微光</strong>
+        <span>油画质感 · 会动：灯笼闪、猫摇尾巴、树枝积雪</span>
+      </div>
+    </a>
+    <a class="card" href="./cute-birthday.html">
+      <div class="shot"><img src="./absolutely-cute.webp" alt="可爱的生日插画"></div>
+      <div class="meta">
+        <strong>生日快乐</strong>
+        <span>烫金质感 · 爱心与闪粉效果</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="tips">
+    <h2>怎么玩</h2>
+    <ul>
+      <li><b>移动鼠标</b>：金边和封面的颜料会跟着光走，这是 3D 反光效果。</li>
+      <li><b>点一下卡片</b>（或按 <kbd>O</kbd>）：打开卡片，看到里面手写的祝福。</li>
+      <li><b>左右拖动</b>（或按 <kbd>T</kbd>）：把卡片翻到背面。</li>
+      <li><b>点灯笼</b>：烛光会亮一下并冒火星；<b>点小鹿</b>：它会眨眼，还会飘出爱心。</li>
+      <li>手机上：单指左右拖动翻页，点一下打开，整页不会跟着乱滚。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
